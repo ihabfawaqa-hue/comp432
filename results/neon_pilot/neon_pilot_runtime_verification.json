@@ -1,0 +1,59 @@
+{
+  "verified_at_utc": "2026-12-30T13:10:26.633252Z",
+  "orchestrator": {
+    "name": "Google Antigravity Plan/Execute Orchestrator + comp432.neon_pilot",
+    "version": "N/A",
+    "scripted_approval_response": "Approved. Proceed within the assigned task and workspace."
+  },
+  "requested_settings": {
+    "agent_id": "antigravity_sdk",
+    "model_selector": "gemini-4-neon",
+    "reasoning_levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "task_id": "task_bugfix_partial_refund",
+    "approval_policy": "auto_approve_in_scope",
+    "execution_order": "sequential (W1 -> W2 -> W3)",
+    "timeout_seconds": 300
+  },
+  "observed_settings": {
+    "sdk_installed": true,
+    "sdk_package": "google-antigravity",
+    "sdk_version": "0.1.24",
+    "sdk_default_model": "gemini-4-hydrogen",
+    "sdk_supported_thinking_levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "explicit_low_medium_high_supported_in_sdk": true,
+    "effective_reasoning_reported_by_runtime": "unverified_until_live_api_call",
+    "effective_model_revision_exposed": "unverified_until_live_api_call",
+    "gemini_api_key_present": false,
+    "agy_cli_installed": false,
+    "invoke_subagent_supports_low_medium_high": false,
+    "invoke_subagent_note": "Session invoke_subagent supports 'unset' only; NEVER relabeled as Low, Medium, or High.",
+    "ready_for_live_neon_pilot": false,
+    "blocked_reason": "GEMINI_API_KEY is not configured in this VM; agy CLI is not installed; invoke_subagent does not expose Low/Medium/High reasoning-effort controls or raw thinking/chat transcripts."
+  },
+  "controls_verified": {
+    "fixture_name": "ledgerlite",
+    "fixture_commit": "d33315a09d848aba9e8a09f8dabcca78097e0f3e",
+    "bare_baseline_repo_present": true,
+    "task_id": "task_bugfix_partial_refund",
+    "task_prompt_sha256": "b9feb17eb962e4572f1a7bb0dc31f67b0756e543d36b5e83272ad2d20ba15107",
+    "project_instructions_agents_sha256": "06bee761275c941afda2e1c9d4a36d4cb70797a585789b537a688404f336baa5",
+    "project_instructions_gemini_sha256": "06bee761275c941afda2e1c9d4a36d4cb70797a585789b537a688404f336baa5",
+    "project_instructions_identical": true,
+    "shared_skill_name": "comp432-engineering-standard",
+    "shared_skill_version": "1.0.0",
+    "shared_skill_sha256": "690debd09a62b91a52d9abb804f96ce35277df2eea9890321c9c438f9438c45c",
+    "shared_skill_available_and_identical": true,
+    "permission_policy_id": "comp432-clean-control-default-v1",
+    "permission_policy_sha256": "22e002bf0422be3a8ec2d062fe191ada4e55fc558c1e92f43d120a1ef78fb78a"
+  }
+}

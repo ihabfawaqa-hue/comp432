@@ -14,6 +14,8 @@ from .exporters import export_study_bundle
 from .exporters.csv_json import write_csv, write_json
 from .hygiene import scan_repository
 from .matrix import expand_matrix, load_matrix_config
+from .neon_pilot import run_neon_pilot
+from .adapters.antigravity_sdk import DEFAULT_NEON_MODEL
 from .runner import evaluate_trial_workspace, init_trial_workspace, load_study_controls
 from .schema import MatrixCell, NA, TrialRecord
 
@@ -203,6 +205,18 @@ def _cmd_check_hygiene(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_neon_pilot(args: argparse.Namespace) -> int:
+    result = run_neon_pilot(
+        repo_root=Path(args.repo).resolve(),
+        runtime_dir=Path(args.runtime_dir).resolve(),
+        output_dir=Path(args.out).resolve(),
+        model=args.model,
+        timeout_seconds=args.timeout,
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="comp432", description="COMP432 experimental framework CLI.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -277,6 +291,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_hyg.add_argument("--repo", required=True)
     p_hyg.add_argument("--forbid-id", action="append", default=[])
     p_hyg.set_defaults(func=_cmd_check_hygiene)
+
+    p_neon = sub.add_parser("neon-pilot", help="Verify Neon runtime and run sequential W1/W2/W3 pilot.")
+    p_neon.add_argument("--repo", default=str(_default_repo_root()))
+    p_neon.add_argument("--runtime-dir", required=True)
+    p_neon.add_argument("--out", required=True)
+    p_neon.add_argument("--model", default=DEFAULT_NEON_MODEL)
+    p_neon.add_argument("--timeout", type=int, default=300)
+    p_neon.set_defaults(func=_cmd_neon_pilot)
 
     return parser
 

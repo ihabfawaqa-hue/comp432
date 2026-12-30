@@ -1,0 +1,1 @@
+﻿event_id,trial_id,worker_id,timestamp_utc,event_type,question_or_approval_text,requested_tool,requested_action,decision,decision_maker,exact_response,execution_followed,execution_result,supporting_log_ref

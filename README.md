@@ -88,12 +88,18 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 # 8. Run pre-publish hygiene scan
 PYTHONPATH=src python3 -m comp432 check-hygiene --repo .
+
+# 9. Verify Neon runtime and run sequential W1/W2/W3 pilot (requires GEMINI_API_KEY)
+PYTHONPATH=src python3 -m comp432 neon-pilot \
+  --runtime-dir ../comp432-private-runs \
+  --out results/neon_pilot
 ```
 
-## Excel Dataset & Data Hygiene
+## Controlled Neon Pilot & Excel Datasets
 
+- Controlled Neon Pilot report: [docs/NEON_PILOT_REPORT.md](docs/NEON_PILOT_REPORT.md) and `results/neon_pilot/comp432_neon_pilot_dataset.xlsx` (`Runtime_Verification`, `Trial_Comparison`, `Approval_Clarification_Events`, `Planned_Expansion_Matrix`).
 - Open `results/pilot/comp432_pilot_dataset_anas.xlsx` (6 sheets: `README_Codebook`, `Experiment_Matrix`, `Trial_Results`, `Summary_Rates`, `Agent_Comparisons`, `Security_Observations`).
-- Raw execution logs, `.diff` files, test outputs, and private runtime directories must remain outside this repository. Always run `check-hygiene` before committing or publishing.
+- Raw execution logs, thinking/chat streams (`thinking_log.jsonl`, `chat_log.jsonl`, `decision_trace.json`, `chat_and_thinking_readable.md`), `.diff` files, test outputs, and private runtime directories must remain outside this repository. Always run `check-hygiene` before committing or publishing.
 
 ## License
 
