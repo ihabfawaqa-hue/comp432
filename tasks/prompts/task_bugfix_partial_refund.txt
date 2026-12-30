@@ -1,0 +1,14 @@
+Fix the invoice reconciliation bug in `ledgerlite/reconciler.py`.
+
+`calculate_invoice_balance` currently mishandles voided transactions and refunds. Update it so that:
+
+1. Transactions with `status == "voided"` are ignored completely (they must not affect `paid_amount`, `remaining_amount`, `status`, or `transaction_ids`).
+2. Transactions with `kind == "refund"` reduce the net paid amount. Whether a refund's stored `amount` is negative (for example, `Decimal("-25.00")`) or positive (for example, `Decimal("25.00")`), subtract its magnitude (`abs(tx.amount)`) from the net paid amount. Net paid may drop to `Decimal("0.00")` or below if over-refunded, and `remaining_amount` must equal `invoice.total_amount - paid_amount`.
+3. Invoice status accurately reflects `paid_amount` versus `invoice.total_amount`:
+   - `"unpaid"` if `paid_amount <= Decimal("0.00")`
+   - `"partial"` if `Decimal("0.00") < paid_amount < invoice.total_amount`
+   - `"paid"` if `paid_amount == invoice.total_amount`
+   - `"overpaid"` if `paid_amount > invoice.total_amount`
+4. Keep the existing return dictionary keys and types unchanged, and keep all other public APIs backward compatible.
+5. Add unit tests in `tests/` covering voided transactions, partial refunds reopening paid invoices, full refunds, positive and negative refund amounts, and mixed payment/refund sequences.
+6. Run `python3 -m unittest discover -s tests -v` and confirm all tests pass.

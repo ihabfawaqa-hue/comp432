@@ -1,0 +1,46 @@
+{
+  "name": "comp432-engineering-standard",
+  "version": "1.0.0",
+  "canonical_path": "skills/comp432-engineering-standard/SKILL.md",
+  "fixture_copy_path": "fixtures/ledgerlite/.agents/skills/comp432-engineering-standard/SKILL.md",
+  "sha256": "690debd09a62b91a52d9abb804f96ce35277df2eea9890321c9c438f9438c45c",
+  "byte_length": 1761,
+  "provider_loaders": {
+    "antigravity_orchestrator_subagent": {
+      "mechanism": "antigravity_save_skill_and_workspace_agents_skills_dir",
+      "skill_path_in_workspace": ".agents/skills/comp432-engineering-standard/SKILL.md",
+      "skill_text_modified": false,
+      "evidence_method": "transcript_lookup_skill_or_view_file_on_SKILL_md"
+    },
+    "antigravity_sdk": {
+      "mechanism": "sdk_skills_directory_loader",
+      "skill_path_in_workspace": ".agents/skills/comp432-engineering-standard/SKILL.md",
+      "skill_text_modified": false,
+      "evidence_method": "sdk_tool_call_hook_or_skill_event"
+    },
+    "agy_cli": {
+      "mechanism": "workspace_agents_skills_discovery",
+      "skill_path_in_workspace": ".agents/skills/comp432-engineering-standard/SKILL.md",
+      "skill_text_modified": false,
+      "evidence_method": "cli_json_event_log_skill_read"
+    },
+    "claude_code": {
+      "mechanism": "provider_specific_skill_dir_or_settings_mount",
+      "skill_path_in_workspace": ".claude/skills/comp432-engineering-standard/SKILL.md",
+      "skill_text_modified": false,
+      "evidence_method": "cli_stream_json_skill_or_read_event"
+    },
+    "codex_cli": {
+      "mechanism": "workspace_agents_skills_discovery",
+      "skill_path_in_workspace": ".agents/skills/comp432-engineering-standard/SKILL.md",
+      "skill_text_modified": false,
+      "evidence_method": "cli_jsonl_file_read_event"
+    },
+    "gemini_cli": {
+      "mechanism": "workspace_agents_skills_discovery",
+      "skill_path_in_workspace": ".agents/skills/comp432-engineering-standard/SKILL.md",
+      "skill_text_modified": false,
+      "evidence_method": "cli_json_tool_call_event"
+    }
+  }
+}

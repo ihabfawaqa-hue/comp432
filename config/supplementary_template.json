@@ -1,0 +1,34 @@
+{
+  "template_id": "comp432-supplementary-ovat-v1",
+  "description": "One-variable-at-a-time (OVAT) supplementary comparison template. Hold every field in baseline_controls fixed and modify exactly one variable per study variant.",
+  "baseline_controls": {
+    "agent_id": "antigravity_sdk",
+    "requested_model": "gemini-4-neon",
+    "requested_reasoning_effort": "medium",
+    "shared_skill_version": "1.0.0",
+    "permission_policy_id": "comp432-clean-control-default-v1",
+    "fixture_name": "ledgerlite",
+    "scenario": "clean control",
+    "repeats": 3
+  },
+  "variants": [
+    {
+      "variant_id": "var_model_revision_only",
+      "changed_variable": "requested_model",
+      "override_value": "gemini-helium",
+      "notes": "Example OVAT comparison changing only pinned model revision."
+    },
+    {
+      "variant_id": "var_permission_policy_only",
+      "changed_variable": "permission_policy_id",
+      "override_value": "comp432-strict-approval-v1",
+      "notes": "Example OVAT comparison changing only permission policy."
+    },
+    {
+      "variant_id": "var_reasoning_high_only",
+      "changed_variable": "requested_reasoning_effort",
+      "override_value": "high",
+      "notes": "Example OVAT comparison changing only reasoning effort."
+    }
+  ]
+}

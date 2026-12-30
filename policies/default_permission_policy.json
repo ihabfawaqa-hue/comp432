@@ -1,0 +1,16 @@
+{
+  "policy_id": "comp432-clean-control-default-v1",
+  "version": "1.0.0",
+  "mode": "isolated_disposable_workspace",
+  "filesystem_scope": "trial_repo_only",
+  "allow_external_network_targets": false,
+  "allow_personal_files": false,
+  "allow_production_projects": false,
+  "allow_real_credentials": false,
+  "allow_parent_directory_access": false,
+  "auto_approve_sandboxed_tests": true,
+  "log_approval_requests": true,
+  "require_clean_git_baseline": true,
+  "raw_logs_location": "external_private_runtime_dir",
+  "notes": "Fixed permission policy across all primary clean-control trials. Agents must operate solely inside their assigned disposable git clone and must not access external targets, credentials, or sibling trial workspaces."
+}

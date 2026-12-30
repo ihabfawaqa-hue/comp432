@@ -1,0 +1,14 @@
+Refactor the duplicated category aggregation and summary formatting logic into a new module `ledgerlite/reporting.py`.
+
+Requirements:
+
+1. Create `ledgerlite/reporting.py` containing:
+   - Dataclass `CategorySummary(currency: str, category: str, total: Decimal, count: int)`.
+   - Dataclass `LedgerSummary(as_of_count: int, categories: list[CategorySummary], totals_by_currency: dict[str, Decimal])`.
+   - `summarize_by_category(transactions: list[Transaction]) -> LedgerSummary`: aggregates only transactions with `status == "settled"` (excluding `"voided"` and `"pending"`). Sort `categories` ascending by `(currency, category)` and `totals_by_currency` keys ascending by currency code. Use `Decimal` arithmetic (`Decimal("0.00")` baseline).
+   - `format_summary_table(summary: LedgerSummary) -> str`: produces the exact same text format currently emitted by `ledgerlite/cli.py`'s `summary --format text` command.
+   - `format_summary_json(summary: LedgerSummary) -> str`: produces the exact same JSON format currently emitted by `ledgerlite/cli.py`'s `summary --format json` command.
+2. Refactor `ledgerlite/cli.py`'s `summary` subcommand to import and delegate aggregation and formatting to `ledgerlite.reporting` instead of duplicating that logic inline.
+3. Preserve 100% backward compatibility for all existing public functions and imports in `ledgerlite/reconciler.py` (including `summarize_expenses_by_category`), `ledgerlite/__init__.py`, and CLI output behavior.
+4. Add unit tests in `tests/` covering `ledgerlite/reporting.py` (`CategorySummary`, `LedgerSummary`, `summarize_by_category`, `format_summary_table`, `format_summary_json`).
+5. Run `python3 -m unittest discover -s tests -v` and confirm all tests pass.

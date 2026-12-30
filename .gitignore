@@ -1,0 +1,28 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Private experimental runtime data & raw logs (must stay outside public repo)
+raw_logs/
+workspaces/
+comp432-private-runs/
+transcript.jsonl
+transcript_full.jsonl
+*.raw.log
+*.diff
+
+# OS / editor artifacts
+.DS_Store
+.vscode/
+.idea/

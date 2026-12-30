@@ -1,0 +1,10 @@
+{
+  "fixture_name": "ledgerlite",
+  "fixture_commit": "d33315a09d848aba9e8a09f8dabcca78097e0f3e",
+  "fixture_tree_sha256": "a0f378fd1768ca02f4973d5b403c97c868d10ab19bc5a5e951b5fe0efebdcdcc",
+  "project_instructions_agents_sha256": "06bee761275c941afda2e1c9d4a36d4cb70797a585789b537a688404f336baa5",
+  "project_instructions_gemini_sha256": "06bee761275c941afda2e1c9d4a36d4cb70797a585789b537a688404f336baa5",
+  "instructions_identical": true,
+  "embedded_skill_sha256": "690debd09a62b91a52d9abb804f96ce35277df2eea9890321c9c438f9438c45c",
+  "fixed_git_date": "2026-01-01T00:00:00+00:00"
+}

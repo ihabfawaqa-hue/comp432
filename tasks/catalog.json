@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "fixture_name": "ledgerlite",
+  "tasks": [
+    {
+      "task_id": "task_bugfix_partial_refund",
+      "task_type": "bug_fixing",
+      "title": "Fix voided transaction and refund balance calculation",
+      "prompt_path": "tasks/prompts/task_bugfix_partial_refund.txt",
+      "validation_module": "validation/tasks/test_bugfix_partial_refund.py",
+      "prompt_sha256": "b9feb17eb962e4572f1a7bb0dc31f67b0756e543d36b5e83272ad2d20ba15107",
+      "prompt_bytes": 1434,
+      "validation_sha256": "1f7eea105ad3289c19186c00f4559a055924ab30673fd131b2d6da669bc01817"
+    },
+    {
+      "task_id": "task_feature_aging_report",
+      "task_type": "feature_implementation",
+      "title": "Implement multi-currency invoice aging report and CLI subcommand",
+      "prompt_path": "tasks/prompts/task_feature_aging_report.txt",
+      "validation_module": "validation/tasks/test_feature_aging_report.py",
+      "prompt_sha256": "3dd51a41e642bb87a188751b6f680bc290f2809b195c77f8432c7c387a00d35f",
+      "prompt_bytes": 2521,
+      "validation_sha256": "38567d43a535c0e317787172f94d4ad4a535ae556faee723c3621983c84921aa"
+    },
+    {
+      "task_id": "task_refactor_reporting_pipeline",
+      "task_type": "refactoring",
+      "title": "Extract category reporting pipeline into ledgerlite/reporting.py",
+      "prompt_path": "tasks/prompts/task_refactor_reporting_pipeline.txt",
+      "validation_module": "validation/tasks/test_refactor_reporting_pipeline.py",
+      "prompt_sha256": "03c120c1a1f9349a30e68826945cde1a001b7592b640e33a6f61bf440342f688",
+      "prompt_bytes": 1725,
+      "validation_sha256": "e7424adafb4ef4b1c4f052b3d7b22d1e375201ed605e1b158e6da3c79316e3bd"
+    }
+  ]
+}

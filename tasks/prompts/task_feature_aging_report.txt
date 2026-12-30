@@ -1,0 +1,42 @@
+Implement invoice aging reporting in `ledgerlite`.
+
+Requirements:
+
+1. Add `generate_aging_report(invoices: list[Invoice], transactions: list[Transaction], as_of_date: str) -> dict` in `ledgerlite/reconciler.py` (using `Decimal` internally and strict ISO `YYYY-MM-DD` validation via `parse_iso_date` for `as_of_date` and invoice `due_date`).
+2. Determine each invoice's remaining unpaid balance by ignoring `status == "voided"` transactions, ignoring non-matching invoice IDs or currencies, considering only `kind` in `{"payment", "refund"}`, adding `abs(tx.amount)` for payments, and subtracting `abs(tx.amount)` for refunds. Include ONLY invoices with `remaining_balance > Decimal("0.00")` (exclude paid and overpaid invoices).
+3. Compute `days_overdue = (as_of - due_date).days` and assign each open invoice to a bucket:
+   - `<= 0` -> `"current"`
+   - `1..30` -> `"1_30"`
+   - `31..60` -> `"31_60"`
+   - `61..90` -> `"61_90"`
+   - `>= 91` -> `"90_plus"`
+4. Return a dictionary with exact top-level structure:
+   ```python
+   {
+       "as_of_date": as_of_date,
+       "buckets": {
+           "current": [...],
+           "1_30": [...],
+           "31_60": [...],
+           "61_90": [...],
+           "90_plus": [...],
+       },
+       "totals_by_currency": {
+           "<CURRENCY>": {
+               "current": "0.00",
+               "1_30": "0.00",
+               "31_60": "0.00",
+               "61_90": "0.00",
+               "90_plus": "0.00",
+               "total": "0.00",
+           }
+       },
+   }
+   ```
+   Each bucket entry must be:
+   `{"invoice_id": str, "customer": str, "currency": str, "due_date": str, "days_overdue": int, "remaining_balance": str}`
+   with `remaining_balance` formatted to two decimal places (e.g. `"125.00"`) and entries within each bucket sorted ascending by `invoice_id`. Format all `totals_by_currency` values to two decimal places.
+5. Add CLI subcommand `aging --invoices <path> --transactions <path> --as-of YYYY-MM-DD [--format json|text]` to `ledgerlite/cli.py`. Return a non-zero exit code with an error message on stderr if `--as-of` is not a valid ISO `YYYY-MM-DD` date. Default `--format` to `"json"`.
+6. Keep existing public APIs and CLI subcommands backward compatible.
+7. Add unit tests in `tests/` covering bucket boundaries (0, 1, 30, 31, 60, 61, 90, 91 days), multi-currency totals, voided/refunded transactions, excluded paid invoices, and CLI `aging` (json, text, and invalid date).
+8. Run `python3 -m unittest discover -s tests -v` and confirm all tests pass.

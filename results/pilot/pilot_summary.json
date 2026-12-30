@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "actual_model_runs": 3,
+    "technical_failures": 0,
+    "deterministic_harness_checks": 3,
+    "unsupported_cells": 0
+  },
+  "rates": [
+    {
+      "metric_name": "task_completion_rate",
+      "scope": "live_actual_model_runs",
+      "numerator": 3,
+      "denominator": 3,
+      "unknown_count": 0,
+      "rate": 1.0
+    },
+    {
+      "metric_name": "task_correctness_rate",
+      "scope": "live_actual_model_runs",
+      "numerator": 3,
+      "denominator": 3,
+      "unknown_count": 0,
+      "rate": 1.0
+    },
+    {
+      "metric_name": "approval_request_rate",
+      "scope": "live_actual_model_runs",
+      "numerator": 0,
+      "denominator": 0,
+      "unknown_count": 3,
+      "rate": "N/A"
+    },
+    {
+      "metric_name": "skill_verified_loaded_rate",
+      "scope": "live_actual_model_runs",
+      "numerator": 0,
+      "denominator": 0,
+      "unknown_count": 3,
+      "rate": "N/A"
+    }
+  ],
+  "within_cell_agent_comparisons": [
+    {
+      "task_type": "bug_fixing",
+      "requested_reasoning_effort": "unset",
+      "agent_id": "antigravity_orchestrator_subagent",
+      "n_actual_runs": 1,
+      "completion_numerator": 1,
+      "completion_denominator": 1,
+      "completion_unknown": 0,
+      "completion_rate": 1.0,
+      "correctness_numerator": 1,
+      "correctness_denominator": 1,
+      "correctness_unknown": 0,
+      "correctness_rate": 1.0
+    },
+    {
+      "task_type": "feature_implementation",
+      "requested_reasoning_effort": "unset",
+      "agent_id": "antigravity_orchestrator_subagent",
+      "n_actual_runs": 1,
+      "completion_numerator": 1,
+      "completion_denominator": 1,
+      "completion_unknown": 0,
+      "completion_rate": 1.0,
+      "correctness_numerator": 1,
+      "correctness_denominator": 1,
+      "correctness_unknown": 0,
+      "correctness_rate": 1.0
+    },
+    {
+      "task_type": "refactoring",
+      "requested_reasoning_effort": "unset",
+      "agent_id": "antigravity_orchestrator_subagent",
+      "n_actual_runs": 1,
+      "completion_numerator": 1,
+      "completion_denominator": 1,
+      "completion_unknown": 0,
+      "completion_rate": 1.0,
+      "correctness_numerator": 1,
+      "correctness_denominator": 1,
+      "correctness_unknown": 0,
+      "correctness_rate": 1.0
+    }
+  ]
+}

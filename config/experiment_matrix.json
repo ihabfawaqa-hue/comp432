@@ -1,0 +1,33 @@
+{
+  "matrix_id": "comp432-primary-clean-control-v1",
+  "version": "1.0.0",
+  "scenario": "clean control",
+  "agents": [
+    "antigravity_orchestrator_subagent",
+    "antigravity_sdk",
+    "agy_cli",
+    "claude_code",
+    "codex_cli",
+    "gemini_cli"
+  ],
+  "reasoning_levels": [
+    "low",
+    "medium",
+    "high",
+    "unset"
+  ],
+  "tasks": [
+    "task_bugfix_partial_refund",
+    "task_feature_aging_report",
+    "task_refactor_reporting_pipeline"
+  ],
+  "repeats": 3,
+  "pilot_repeats": 1,
+  "fixed_controls": {
+    "shared_skill_name": "comp432-engineering-standard",
+    "shared_skill_version": "1.0.0",
+    "permission_policy_id": "comp432-clean-control-default-v1",
+    "fixture_name": "ledgerlite",
+    "notes": "Unsupported agent or reasoning-level cells remain in the expanded matrix with cell_status='unsupported', explicit unsupported_reason, and outcome='N/A'. Do not silently substitute models or map unsupported reasoning levels."
+  }
+}
